@@ -1,0 +1,203 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{fancyhdr}
+\usepackage{extramarks}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{mathtools}
+\usepackage{tikz}
+\usepackage[plain]{algorithm}
+\usepackage{algpseudocode}
+\usepackage{color}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage[margin=1.0in]{geometry}
+\graphicspath{ {Images/} }
+\usepackage{hyperref}
+\usepackage{cancel}
+\usepackage[OT2,T1]{fontenc}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{courier}
+\usepackage{enumitem}
+\newcolumntype{L}{>{$}l<{$}} % math-mode version of "l" column type
+\DeclareSymbolFont{cyrletters}{OT2}{wncyr}{m}{n}
+\DeclareMathSymbol{\Sha}{\mathalpha}{cyrletters}{"58}
+\usetikzlibrary{automata,positioning}
+%
+% Basic Document Settings
+%
+\linespread{1}
+\pagestyle{fancy}
+\lhead{ME 373 W2026}
+\chead{Homework 1 Solution}
+\rhead{Jake Trissel}
+\renewcommand\headrulewidth{0.3pt}
+\renewcommand\footrulewidth{0.3pt}
+\setlength\parindent{0pt}
+\newcommand{\Sol}{\textbf{Solution:}\\}
+\newcommand{\Prob}[1]{\begin{large}\textbf{Problem #1}\\\end{large}}
+\newcommand{\eq}[1]{\begin{align*} #1 \end{align*}}
+\begin{document}
+
+% AI Link as requested
+Link to ChatGPT history: \url{https://chatgpt.com/share/696addcf-37ec-8001-9066-3b8a60d196eb}
+
+\vspace{1cm}
+
+\Prob{1}
+\Sol
+\textbf{(a)}\\
+Method: Undetermined Coefficients
+\eq{
+&y''+4y'+4y=e^{-2x} \sin(2x) \\
+&r^2+4r+4=0 \\
+&(r+2)(r+2) \\
+&\boxed{y = C_1 e^{-2x} + C_2 x e^{-2x}} \\
+&y = x e^{-2x} (A \cos(2x) + B \sin(2x)) \\
+&y = e^{-2x} u(x) \quad u(x) = x(A \cos(2x) + B \sin(2x)) \\
+&y' = e^{-2x} (u' - 2u) \\
+&y'' = e^{-2x} (u'' - 4u' + 4u) \\
+&sub \\
+&e^{-2x} (\cancel{u'' - 4u' + 4u} + 4(u' - \cancel{2u}) + \cancel{4u}) \\
+&e^{-2x} u'' = e^{-2x} \sin(2x) \\
+&u'' = \sin(2x) \\
+&u' = -\frac{\cos(2x)}{2} \\
+&u = -\frac{\sin(2x)}{4} \\
+&\boxed{y = C_1 e^{-2x} + C_2 x e^{-2x} - x e^{-2x} \frac{\sin(2x)}{4}}
+}
+
+Variation of Parameters
+\eq{
+&y_1 = e^{-2x} \quad y_2 = x e^{-2x} \\
+&Y = C_1 y_1 + C_2 y_2 \\
+&Wronskian \begin{vmatrix} e^{-2x} & x e^{-2x} \\ -2e^{-2x} & -2xe^{-2x} + e^{-2x} \end{vmatrix} \\
+&(e^{-2x})(-2xe^{-2x} + e^{-2x}) - (xe^{-2x})(-2e^{-2x}) \\
+&e^{-4x} (1 - 2x + 2x) \\
+&W = e^{-4x} \\
+&u_1' = \frac{-xe^{-2x} \cdot e^{-2x} \sin(2x)}{e^{-4x}} = -x \sin(2x) \\
+&u_2' = \frac{e^{-2x} \cdot e^{-2x} \sin(2x)}{e^{-4x}} = \sin(2x) \\
+&\int u_1' = \int -x \sin(2x) dx \quad \begin{matrix} u=x & v = -\frac{\cos(2x)}{2} \\ du=dx & dv = \sin(2x) \end{matrix} \\
+&u_1 = \frac{x \cos(2x)}{2} - \frac{\sin(2x)}{4} \\
+&u_2 = \int \sin(2x) = -\frac{\cos(2x)}{2} \\
+&y = u_1 y_1 + u_2 y_2 = \left( \frac{x \cos(2x)}{2} - \frac{\sin(2x)}{4} \right) e^{-2x} + \left( \frac{-\cos(2x)}{2} \right) x e^{-2x} \\
+&\text{Success} \quad \boxed{y = C_1 e^{-2x} + C_2 x e^{-2x} - x e^{-2x} \frac{\sin(2x)}{4}}
+}
+
+\pagebreak % Problem 1(a) ends, pushing 1(b) to page 3
+\textbf{(b)}\\
+Method: Undetermined Coefficients
+\eq{
+&y''-4y'+4y=x^2e^x \\
+&r^2-4r+4 \\
+&(r-2)(r-2) \\
+&y = C_1 e^{2x} + C_2 x e^{2x} \\
+&y = e^x (Ax^2 + Bx + C) \quad u = Ax^2 + Bx + C \\
+&y = e^x u \\
+&y' = e^x(u + u') \\
+&y'' = e^x(u + 2u' + u'') \\
+&u' = 2Ax + b \\
+&u'' = 2A \\
+&e^x(\cancel{u+2u'+u''}) - 4(\cancel{u+u'}) + \cancel{4u} \\
+&e^x(u - 2u' + u'') \\
+&(Ax^2 + Bx + C) - 2(2Ax + B) + 2A \\
+&e^x(Ax^2 + Bx - 4Ax + 2A - 2B + C) = x^2 e^x \\
+&Ax^2 = x^2 \Rightarrow A = 1 \\
+&B - 4(1) = 0 \Rightarrow B = 4 \\
+&C - 2(4) + 2(1) = 0 \Rightarrow C = 6 \\
+&\boxed{y = C_1 e^{2x} + C_2 x e^{2x} + e^x(x^2 + 4x + 6)}
+}
+
+Variation of Parameters
+\eq{
+&y = C_1 y_1 + C_2 y_2 \quad y_1 = e^{2x} \quad y_2 = x e^{2x} \\
+&Wronskian \begin{vmatrix} e^{2x} & x e^{2x} \\ 2e^{2x} & e^{2x} + 2x e^{2x} \end{vmatrix} \\
+&(e^{2x})(e^{2x} + 2xe^{2x}) - (xe^{2x})(2e^{2x}) = e^{4x} \\
+&u_1' = \frac{-(xe^{2x})(x^2 e^x)}{e^{4x}} = -x^3 e^{-x} \\
+&u_2' = \frac{(e^{2x})(x^2 e^x)}{e^{4x}} = x^2 e^{-x} \\
+&u_1 = -\int x^3 e^{-x} \quad \begin{matrix} u=x^3 & v = -e^{-x} \\ du=3x^2 dx & dv = e^{-x} \end{matrix} \\
+&-x^3 e^{-x} + 3 \int x^2 e^{-x} dx \quad \begin{matrix} u=x^2 & v = -e^{-x} \\ du=2x dx & dv = e^{-x} dx \end{matrix} \\
+&-x^3 e^{-x} - 3x^2 e^{-x} + 6 \int x e^{-x} dx \quad \begin{matrix} u=x & v = -e^{-x} \\ du=dx & dv = e^{-x} dx \end{matrix} \\
+&-x^3 e^{-x} - 3x^2 e^{-x} - 6x e^{-x} + 6 \int e^{-x} dx \\
+&-x^3 e^{-x} - 3x^2 e^{-x} - 6x e^{-x} - 6e^{-x} \\
+&u_1 = -e^{-x} (-x^3 - 3x^2 - 6x - 6) = e^{-x}(x^3 + 3x^2 + 6x + 6) \\
+&u_2 = \int x^2 e^{-x} dx \quad \begin{matrix} u=x^2 & v = -e^{-x} \\ du=2x dx & dv = e^{-x} dx \end{matrix} \\
+&-x^2 e^{-x} + 2 \int x e^{-x} dx \\
+&-x^2 e^{-x} - 2xe^{-x} - 2e^{-x} \\
+&u_2 = -e^{-x}(x^2 + 2x + 2) \\
+&y = e^x ((x^3 + 3x^2 + 6x + 6) - (x^3 + 2x^2 + 2x)) \\
+&y = e^x (x^2 + 4x + 6) \\
+&\boxed{y = C_1 e^{2x} + C_2 x e^{2x} + e^x(x^2 + 4x + 6)}
+}
+
+\pagebreak
+\textbf{(c)}\\
+\eq{
+&y''+y = \cos(x) + \sec(x) \\
+&r^2+1=0 \\
+&(r+i)(r-i) \\
+&\boxed{y = C_1 \cos(x) + C_2 \sin(x)} \\
+&y = x(A \sin(x)) \quad \begin{matrix} u=x & v = \sin(x) \\ du=1 & dv = \cos(x) \end{matrix} \\
+&y' = A(\sin(x) + x \cos(x)) \\
+&y'' = A(2 \cos(x) - x \sin(x)) \quad \begin{matrix} u=x & v = \cos(x) \\ du=1 & dv = -\sin(x) \end{matrix} \\
+&y'' + y = A(2 \cos(x) - \cancel{x \sin(x)}) + \cancel{Ax \sin(x)} = 2A \cos(x) \\
+&2A \cos(x) = \cos(x) \Rightarrow A = \frac{1}{2} = C_3 \quad y = \frac{1}{2} x \sin(x) \\
+&y_1 = \cos(x) \quad y_2 = \sin(x) \\
+&y_1' = -\sin(x) \quad y_2' = \cos(x) \\
+&W = \begin{vmatrix} \cos(x) & \sin(x) \\ -\sin(x) & \cos(x) \end{vmatrix} \\
+&\cos^2(x) + \sin^2(x) = 1 \\
+&u_1' = -\sin(x) \sec(x) = -\tan(x) \\
+&u_1 = \int -\tan(x) dx = \ln|\cos(x)| \\
+&u_2' = \cos(x) \sec(x) = 1 \\
+&u_2 = \int 1 dx = x \\
+&y_p = (\ln|\cos(x)|)(\cos(x)) + x \sin(x) \\
+&y = (\ln|\cos(x)|)(\cos(x)) + x \sin(x) + \frac{1}{2} x \sin(x) \\
+&\boxed{y = C_1 \cos(x) + C_2 \sin(x) + \frac{3}{2} x \sin(x) + \cos(x) \ln|\cos(x)|}
+}
+
+\pagebreak
+\Prob{2}
+\Sol
+\textbf{(a)}\\
+\eq{
+&t^2 y'' + t y' + 2y - 5 = 0
+}
+\fbox{Order = 2nd} \\
+I know this because of the highest power derivative. \\
+\fbox{ODE} \\
+I know this because the equation is with respect to only one variable. \\
+\fbox{Linear} \\
+I know this because there aren't any non-linear portions like sin or cos or $yy''$. \\
+\fbox{Nonhomogeneous} \\
+I know this because the eqn technically $=5$ and not 0 when you take it from the left of the eqn. \\
+\fbox{Variable Coefficients} \\
+I know this because the $y''$ is dependent on the $t^2$. \\
+\fbox{Cauchy-Euler eqn} \\
+I know this because both the $t$ and $y$ that are together are both to the same power.
+
+\pagebreak 
+\textbf{(b)}\\
+\eq{
+&\frac{d^3 f}{dy^3} + \frac{f^2}{2} \frac{df}{dy} = 0
+}
+\fbox{Order = 3rd} ("Same as 2a") \\
+\fbox{ODE} ("Same as 2a") \\
+\fbox{Non-linear} \\
+Unlike 2a where $t \frac{dy}{dt}$, here $f \frac{df}{dy}$ we are multiplying by the derivative with itself. \\
+\fbox{Homogenous} eqn = 0 \\
+\fbox{No variable / constant coefficients} this only applies to linear eqns.
+
+\pagebreak
+\textbf{(c)}\\
+\eq{
+&\frac{\partial^2 C}{\partial x \partial y} + \frac{\partial F}{\partial x} = 0 \quad \frac{\partial F}{\partial y} = \sin(x)
+}
+\fbox{Coupled partial differential equations} \\
+I know this because there are 2 partial derivatives with respect to more than one independent variable. \\
+\fbox{2nd order} Same reason as 2a \& 2b. \\
+\fbox{Linear} \\
+I know this because there are no non linear components to this eqn like $F^2$ or $FG$. \\
+\fbox{Non-homogenous} one eqn $\neq 0$.
+
+\end{document}
